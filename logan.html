@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chef Logan Hall | Private Chef & Nutritional Services - Madison, WI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4A6741; /* Deep Sage */
+            --primary-light: #7D9475;
+            --secondary: #BC6C25; /* Earthy Terracotta */
+            --accent: #DDA15E; /* Warm Turmeric */
+            --bg-cream: #FDFBF7; /* Off-white linen */
+            --text-dark: #2D3436;
+            --text-muted: #636e72;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-cream);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(253, 251, 247, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 1.5rem 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(74, 103, 65, 0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=2000'); /* High-end kitchen texture */
+            background-size: cover;
+            background-attachment: fixed;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.2rem 3rem;
+            border-radius: 0; /* Premium square/minimal look */
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            border: 1px solid var(--primary);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        /* --- Sections General --- */
+        section {
+            padding: 120px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+            margin: 0 auto;
+        }
+
+        /* --- About Section --- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.8rem;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+        }
+
+        .credentials {
+            background: var(--white);
+            padding: 3rem;
+            border: 1px solid rgba(74, 103, 65, 0.1);
+            position: relative;
+        }
+
+        .credentials::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--accent);
+            z-index: -1;
+        }
+
+        .credential-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .credential-icon {
+            font-size: 1.5rem;
+            margin-right: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* --- Services --- */
+        #services {
+            background-color: #f4f1ed;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 3.5rem 2.5rem;
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .service-card h3 {
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+            font-size: 1.6rem;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Specialties --- */
+        .specialties {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .specialties h2 { color: var(--white); }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .specialty-item {
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 2.5rem;
+            transition: var(--transition);
+        }
+
+        .specialty-item:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* --- Portfolio --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: #eee;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        /* --- Testimonials --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .testimonial-card {
+            padding: 2rem;
+            border-left: 3px solid var(--accent);
+            background: var(--white);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+
+        /* --- Contact --- */
+        .contact {
+            background: #fdfbf7;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            padding: 2rem 0;
+        }
+
+        .contact-item {
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-item strong {
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .contact-item a, .contact-item span {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 4rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+            background: #fafafa;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+        }
+
+        .submit-button {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-button:hover {
+            background: var(--secondary);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 3.5rem; }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+            .section-title h2 { font-size: 2.2rem; }
+            .contact-form { padding: 2rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">CHEF LOGAN HALL</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <p class="tagline">Nutritional Optimization Specialist</p>
+                <h1>Chef Logan Hall</h1>
+                <p class="description">Elevating wellness through expertly crafted cuisine in the Greater Madison Area</p>
+                <a href="#contact" class="cta-button">Begin Your Journey</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Chef Logan</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>With over 10 years of culinary experience and a degree from the prestigious <strong>Culinary Institute of America</strong>, Chef Logan Hall brings world-class expertise directly to your table.</p>
+                    <p>Having honed his craft at 4-star and 5-star Hilton properties and serving as a Dietary Manager at Real Property Health, Chef Logan uniquely combines <strong>nutritional science with exceptional hospitality</strong>.</p>
+                    <p>Every meal is meticulously crafted to not only delight your palate but to optimize your health and wellness goals. Whether you're seeking performance nutrition, dietary management, or simply an unforgettable culinary experience, Chef Logan delivers uncompromising quality and personalized service.</p>
+                </div>
+                <div class="credentials">
+                    <div class="credential-item">
+                        <span class="credential-icon">🎓</span>
+                        <div><strong>Culinary Institute of America</strong><br><small>Premier culinary education</small></div>
+                    </div>
+                    <div class="credential-item">
+                        <span class="credential-icon">⭐</span>
+                        <div><strong>Hilton Hotels</strong><br><small>4-star & 5-star properties</small></div>
+                    </div>
+                    <div class="credential-item">
+                        <span class="credential-icon">🏥</span>
+                        <div><strong>Dietary Manager</strong><br><small>Real Property Health</small></div>
+                    </div>
+                    <div class="credential-item">
+                        <span class="credential-icon">✓</span>
+                        <div><strong>ServSafe Certified</strong><br><small>Food safety excellence</small></div>
+                    </div>
+                    <div class="credential-item">
+                        <span class="credential-icon">🌿</span>
+                        <div><strong>10+ Years Experience</strong><br><small>Professional culinary expertise</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Nutritional Optimization</h3>
+                    <p>Personalized meal planning designed to meet your specific health and performance goals. Every dish is crafted with precise macronutrient balance and micronutrient density.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Private Chef Services</h3>
+                    <p>Enjoy restaurant-quality cuisine in the comfort of your home. From intimate dinners to multi-course celebrations, experience exceptional hospitality.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Meal Preparation</h3>
+                    <p>Weekly meal prep services that save you time while ensuring you never compromise on nutrition or taste. Fresh, prepared meals ready when you are.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Dietary Consultation</h3>
+                    <p>Expert guidance on navigating dietary restrictions and food allergies. Comprehensive meal planning that addresses your unique nutritional needs.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Special Events</h3>
+                    <p>Elevate your gatherings with bespoke menus and professional service. From corporate events to family celebrations, create unforgettable experiences.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Cooking Classes</h3>
+                    <p>Learn the techniques and nutritional principles that power optimal health. Hands-on instruction tailored to your skill level.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="specialties">
+        <div class="container">
+            <div class="section-title">
+                <h2>Culinary Specialties</h2>
+            </div>
+            <div class="specialties-grid">
+                <div class="specialty-item">
+                    <h3>🌊 Mediterranean</h3>
+                    <p>Heart-healthy dishes inspired by coastal traditions</p>
+                </div>
+                <div class="specialty-item">
+                    <h3>🌶️ Latin-American</h3>
+                    <p>Bold flavors and vibrant, nutritious ingredients</p>
+                </div>
+                <div class="specialty-item">
+                    <h3>🌾 Gluten-Free</h3>
+                    <p>Delicious options for celiac and gluten sensitivity</p>
+                </div>
+                <div class="specialty-item">
+                    <h3>🥗 Vegetarian</h3>
+                    <p>Plant-based excellence without compromise</p>
+                </div>
+                <div class="specialty-item">
+                    <h3>💪 Performance</h3>
+                    <p>Optimized meals for athletes and active lifestyles</p>
+                </div>
+                <div class="specialty-item">
+                    <h3>🎯 Custom</h3>
+                    <p>Accommodating any dietary need with creativity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>The Craft</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="images/img1.webp" alt="Culinary Specialty 1"></div>
+                <div class="gallery-item"><img src="images/img2.webp" alt="Culinary Specialty 2"></div>
+                <div class="gallery-item"><img src="images/img3.webp" alt="Culinary Specialty 3"></div>
+                <div class="gallery-item"><img src="images/img4.webp" alt="Culinary Specialty 4"></div>
+                <div class="gallery-item"><img src="images/img5.webp" alt="Culinary Specialty 5"></div>
+                <div class="gallery-item"><img src="images/img6.webp" alt="Culinary Specialty 6"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Client Stories</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Chef Logan's attention to my nutritional needs while delivering incredible flavor is unmatched. His Mediterranean dishes are absolutely divine."</p>
+                    <p class="testimonial-author">— Sarah Mitchell</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The level of professionalism and hospitality is extraordinary. It's like having a five-star restaurant experience at home."</p>
+                    <p class="testimonial-author">— Michael & Jennifer Torres</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Finally someone who understands that healthy food should taste amazing. His gluten-free options are better than regular dishes!"</p>
+                    <p class="testimonial-author">— Rebecca Chen</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Chef Logan</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <strong>Email</strong>
+                        <a href="mailto:LthNutrition@outlook.com">LthNutrition@outlook.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone</strong>
+                        <a href="tel:3313332124">(331) 333-2124</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Service Area</strong>
+                        <span>Greater Madison Area, Wisconsin</span>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form action="https://formspree.io/f/YOUR-FORM-ID" method="POST">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Service Interest</label>
+                            <select name="service" required>
+                                <option value="">Select a service...</option>
+                                <option value="nutritional">Nutritional Optimization</option>
+                                <option value="private-chef">Private Chef Services</option>
+                                <option value="meal-prep">Meal Preparation</option>
+                                <option value="consultation">Dietary Consultation</option>
+                                <option value="event">Special Event</option>
+                                <option value="classes">Cooking Classes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Requirements</label>
+                            <textarea name="message" required rows="5"></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">Send Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Chef Logan Hall. All rights reserved.</p>
+            <p style="margin-top: 10px;">Culinarian & Nutritional Specialist | Madison, Wisconsin</p>
+        </div>
+    </footer>
+
+</body>
+</html>
